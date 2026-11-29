@@ -1,12 +1,9 @@
 ---
-# try also 'default' to start simple
 theme: default
-# some information about your slides (markdown enabled)
 title: SMT-Based Proof Search
 class: text-center
 drawings:
   persist: false
-# enable Comark Syntax: https://comark.dev/syntax/markdown
 comark: true
 ---
 
@@ -38,6 +35,29 @@ comark: true
 
 ---
 
+# Ability to add features while retaining completeness?
+
+- "Bound everything, then reduce to SAT" is not a tricky design -- just tedious to implement
+  - many variations will work -- there is no "key idea" to break
+  - analogy: like implementing hardware and adding muxes to support different instructions
+- "just reason about first-order logic" gives a single unified reasoning system for decidably axiomatizable theories
+  - simply add a rule with no premises whose conclusion is an axiom for the theory (e.g., rfl for equality), and let natural deduction do the rest
+  - ... much unlike eager theory combination (citation needed)
+  - ... and maybe even CDCL(T) lazy combination, which can have unpredictable performance effects in practice (citation needed)
+
+---
+
+# Opening a dialogue with HCI community?
+
+- "Proofs that apply a substitution in 0 places are unnecessarily confusing" &rarr; add a constraint to prohibit such proofs
+- "This proof rule corresponds to a conceptually difficult step" &rarr; add a constraint on the length of any proof that uses the rule
+- "People don't understand why this fails to prove"
+  - &rarr; update the search bound that is smaller than people expect
+  - &rarr; add a rule that can prove more in one step so that the proof is within the search bounds
+- "This proof rule isn't how people would actually think about it" &rarr; ruleset and corresponding constraints are modular, so just replace the rule (and corresponding SAT circuitry) with something else
+
+---
+
 # Related work: SMT- or SAT- based proof search
 
 ---
@@ -58,5 +78,5 @@ comark: true
 
 # Future work
 
-- I have not yet ruled out the other directions that I outlined in the 3-page proposal I shared earlier
+- I am still interested in other directions from the 3-page proposal
   - especially partial concretization
