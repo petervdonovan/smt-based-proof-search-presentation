@@ -40,13 +40,40 @@ comark: true
 
 ---
 
-## Q5: OK, but presumably other tools do perform CDCL-based proof search.
+## Q5: But don't other tools already encode bounded proof search as a SAT or SMT problem?
+
+- **Theorem Proving as Constraint Solving with Coherent Logic** (Janičić and Narboux, 2022). [Paper](https://doi.org/10.1007/s10817-022-09629-z). [Research Institute](https://research.matf.bg.ac.rs/handle/123456789/528)
+    <!-- - Encodes the existence of a bounded-length proof in coherent logic as a SAT or SMT problem. Supports finding shortest proofs and generating human-readable mathematical arguments. -->
+    - Follow-up: **Theorem Proving as Constraint Solving for Coherent Logic with Function Symbols** (Janičić, 2025)
+    - Uses natural numbers in encoding
+    - Coherent logic is more limited than standard FOL
+<!-- - **Theorem Proving as Constraint Solving for Coherent Logic with Function Symbols** (Janičić, 2025). Extends the preceding approach to coherent logic with function symbols. Implemented in the theorem prover Larus. [Paper](https://doi.org/10.1007/s10817-025-09742-9). [Research Institute](https://research.matf.bg.ac.rs/handle/123456789/2976) -->
+- **Encoding First Order Proofs in SAT** (Deshane et al., 2007). [Paper](https://doi.org/10.1007/978-3-540-73595-3_35). [Academia](https://www.academia.edu/1851080/Encoding_first_order_proofs_in_sat)
+    <!-- - Encodes the existence of a rigid first-order connection tableau, together with its unification constraints, as a SAT problem. General first-order theorem proving can be approached by incrementally increasing the number of clause instances.  -->
+    - Follow-up: **Encoding First Order Proofs in SAT** (Deshane et al., 2007)
+    - Uses connection tableau, which differ significantly in structure from natural deduction
+
+**I still suspect the design space is large enough to easily find new variations on the general idea.**
+- ...despite my realization that it's hard to benefit from novel QF\_DT solving
+<!-- - **Encoding First Order Proofs in SMT** (Deshane et al., 2008). Extends the preceding approach to SMT, representing first-order terms using recursive datatypes, unification constraints using equalities between terms, and tableau finiteness constraints using linear real arithmetic. [Paper](https://doi.org/10.1016/j.entcs.2008.04.081). [ScienceDirect](https://www.sciencedirect.com/science/article/pii/S157106610800296X) -->
+
+---
+
+## Related work (cont.)
+
+**The following are focused on program synthesis, not proof synthesis:**
+
+- **Refutation-Based Synthesis in SMT** (Reynolds et al., 2019). Uses SMT to synthesize programs, representing syntactic restrictions on candidate programs using algebraic datatypes and imposing constraints on their semantics through evaluation function axioms. Relevant as a precedent for using algebraic datatype decision procedures to search over syntactically structured objects. [Paper](https://doi.org/10.1007/s10703-017-0270-2). [Theory at Stanford](https://theory.stanford.edu/~barrett/pubs/RKT%2B19-abstract.html)
+
+---
+
+## Related work (cont.)
+
+**The following are relevant, but focus on resolution proofs and on propositional logic, not FOL:**
 
 - *Computing Shortest Resolution Proofs* (Mencía and Marques-Silva, 2019). Encodes the search for a minimum-length propositional resolution proof as SAT. [Paper](https://doi.org/10.1007/978-3-030-30244-3_45)
 - *Finding the Hardest Formulas for Resolution* (Peitl and Szeider, 2021). Uses a bounded SAT encoding to find which formulas require the longest shortest resolution proofs at a given clause count. [Author abstract](https://www.ijcai.org/proceedings/2021/657)
 - *How to Discover Short, Shorter, and the Shortest Proofs of Unsatisfiability: A Branch-and-Bound Approach for Resolution Proof Length Minimization* (Sidorov et al., 2026). Uses branch-and-bound over layers of derived clauses to find shortest resolution proofs. [Paper](https://doi.org/10.1613/jair.1.22128)
-
-**None of these tools apply natural deduction to general (non-propositional) FOL.**
 
 ---
 
@@ -71,6 +98,18 @@ comark: true
   - &rarr; update the search bound that is smaller than people expect
   - &rarr; add a rule that can prove more in one step so that the proof is within the search bounds
 - "This proof rule isn't how people would actually think about it" &rarr; ruleset and corresponding constraints are modular, so just replace the rule (and corresponding SAT circuitry) with something else
+
+---
+
+## It is hard to benefit from QF\_DT (or even EUF) as opposed to SAT
+
+- The nontrivial reasoning we get from QF\_DT is **structural equality** (both directions) and **well-foundedness**
+- From EUF, we get **structural equality** (one direction of the implication)
+
+However:
+- We don't just care about structural equality -- we want **structural equality modulo substitution**
+  - (and modulo commutativity, associativity, etc.)
+- We get well-foundedness for free from boundedness
 
 <!-- ---
 
