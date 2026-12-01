@@ -1,6 +1,7 @@
 ---
 theme: default
 title: SMT-Based Proof Search
+favicon: /favicon.png
 class: text-center
 drawings:
   persist: false
@@ -8,6 +9,8 @@ comark: true
 ---
 
 # SMT-Based Proof Search
+
+[Peter Donovan](https://petervdonovan.github.io/), Nov. 2026
 
 ---
 
