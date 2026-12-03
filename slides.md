@@ -20,15 +20,15 @@ comark: true
 - $P_\phi$ can be represented with a constant number $K$ of boolean variables
   - i.e., exists some embedding $f: P \hookrightarrow \{0, 1\}^K$
   - i.e., exists some encoding of arbitrary elements of $P$ in a machine with $K$ bits of memory
-- Exists predicate $Q: \{0, 1\}^K \to \{0, 1\}$ s.t. $\forall x \in \{0, 1\}^K, Q(x) = 1 \iff \exists p \in P_\phi, f(p) = x$
-  - i.e., exists some combinational circuit that takes $K$ bits of memory as input and outputs 1 if those bits represent a proof of $\phi$
-- Makes sense to ask: is there an assignment to $x$ that satisfies $Q(x)$?
+- Exists predicate $Q_\phi: \{0, 1\}^K \to \{0, 1\}$ s.t. $\forall x \in \{0, 1\}^K, Q(x) = 1 \iff \exists p \in P_\phi, f(p) = x$
+  - i.e., exists some combinational circuit that takes $K$ bits of memory as input and outputs 1 iff those bits represent a proof of $\phi$
+- Makes sense to ask: is there an assignment to $x$ s.t. $Q_\phi(x) = 1$?
   - i.e., is the image of $f$ nonempty? equivalently, is $P_\phi$ nonempty?
   - i.e., is there a bit pattern corresponding to the in-memory representation of a valid proof?
-- SAT solvers can answer such a question
-  - If yes: provide a model $x^* \in \{0, 1\}^K$
+- SAT solvers (e.g. Z3) can answer such a question
+  - If yes: the SAT solver provides a model that includes the satisfying $x^* \in \{0, 1\}^K$
     - then, straightforwardly computing the preimage of $x^*$ under $f$ gives the proof we desired
-  - If no: exists no proof; so this is large jump/inappropriate granularity
+  - If no: exists no proof within the bounds $N$, $F$, so this is large jump/inappropriate granularity
 
 ---
 
@@ -113,7 +113,7 @@ comark: true
 
 ## Opening a dialogue with HCI community?
 
-- "Proofs that apply a substitution in 0 places are unnecessarily confusing" &rarr; add a constraint to prohibit such proofs
+- "Proofs that apply a substitution in 0 places are confusing" &rarr; add a constraint to prohibit such proofs
 - "This proof rule corresponds to a conceptually difficult step" &rarr; add a constraint on the length of any proof that uses the rule
 - "People don't understand why this fails to prove"
   - &rarr; update the search bound that is smaller than people expect
