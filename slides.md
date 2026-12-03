@@ -14,6 +14,24 @@ comark: true
 
 ---
 
+##  Q0: What is this? What are we even talking about?
+
+- Let $P_\phi$ denote the set of proofs of the formula $\phi$ of size at most $N$ that mention formulas of size at most $F$
+- $P_\phi$ can be represented with a constant number $K$ of boolean variables
+  - i.e., exists some embedding $f: P \hookrightarrow \{0, 1\}^K$
+  - i.e., exists some encoding of arbitrary elements of $P$ in a machine with $K$ bits of memory
+- Exists predicate $Q: \{0, 1\}^K \to \{0, 1\}$ s.t. $\forall x \in \{0, 1\}^K, Q(x) = 1 \iff \exists p \in P_\phi, f(p) = x$
+  - i.e., exists some combinational circuit that takes $K$ bits of memory as input and outputs 1 if those bits represent a proof of $\phi$
+- Makes sense to ask: is there an assignment to $x$ that satisfies $Q(x)$?
+  - i.e., is the image of $f$ nonempty? equivalently, is $P_\phi$ nonempty?
+  - i.e., is there a bit pattern corresponding to the in-memory representation of a valid proof?
+- SAT solvers can answer such a question
+  - If yes: provide a model $x^* \in \{0, 1\}^K$
+    - then, straightforwardly computing the preimage of $x^*$ under $f$ gives the proof we desired
+  - If no: exists no proof; so this is large jump/inappropriate granularity
+
+---
+
 ## Q1: How is this different from SMT-based tactics such as `grind`?
 - We decide existence of a _simple deduction_ of the sentence Q that we wish to prove, instead of directly deciding Q
 - Directly deciding Q gives (as a byproduct) a proof of Q
